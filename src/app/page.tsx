@@ -176,6 +176,17 @@ export default function Home() {
             CISA KEV Catalog
           </a>
           . For security research & reporting.
+          <p className="mt-3">
+            Find KEVlar useful?{" "}
+            <a
+              href="https://github.com/pikaroot/KEVlar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-400 hover:text-zinc-200"
+            >
+              ⭐ Leave a star on GitHub
+            </a>
+          </p>
         </footer>
       </div>
     </main>
