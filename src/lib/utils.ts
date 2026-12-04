@@ -5,19 +5,19 @@ export function cn(...parts: Array<string | false | null | undefined>): string {
 
 import { CvssSeverity } from "@/types/vulnerability";
 
-/** Tailwind classes for the severity badge, per the spec's color map. */
+/** Tailwind classes for the severity badge, tuned for both Light and Dark themes. */
 export function severityClasses(severity: CvssSeverity): string {
   switch (severity) {
     case "CRITICAL":
-      return "bg-red-500/10 text-red-400 border-red-500/30";
+      return "bg-red-50 text-red-700 border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/30";
     case "HIGH":
-      return "bg-orange-500/10 text-orange-400 border-orange-500/30";
+      return "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-500/10 dark:text-orange-400 dark:border-orange-500/30";
     case "MEDIUM":
-      return "bg-amber-500/10 text-amber-400 border-amber-500/30";
+      return "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/30";
     case "LOW":
-      return "bg-blue-500/10 text-blue-400 border-blue-500/30";
+      return "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/30";
     default:
-      return "bg-zinc-500/10 text-zinc-400 border-zinc-500/30";
+      return "bg-slate-100 text-slate-600 border-slate-200 dark:bg-zinc-500/10 dark:text-zinc-400 dark:border-zinc-500/30";
   }
 }
 
@@ -33,7 +33,7 @@ export function severityAccent(severity: CvssSeverity): string {
     case "LOW":
       return "before:bg-blue-500";
     default:
-      return "before:bg-zinc-600";
+      return "before:bg-slate-400 dark:before:bg-zinc-600";
   }
 }
 

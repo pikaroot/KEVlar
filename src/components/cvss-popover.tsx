@@ -7,11 +7,7 @@ import { cn, severityClasses } from "@/lib/utils";
 
 /**
  * Minimalist interactive CVSS badge.
- *
- * Shows only the highest-version score as a prominent badge (e.g.
- * "9.8 CRITICAL · v4.0"). On hover or click it reveals a discreet popover
- * listing every available CVSS version (4.0 → 2.0) with its score, severity,
- * and vector string — keeping the card uncluttered.
+ * Shows only the highest-version score, revealing all CVSS versions on hover/click.
  */
 export function CvssPopover({
   primary,
@@ -26,7 +22,6 @@ export function CvssPopover({
   const scoreLabel = primary.score > 0 ? primary.score.toFixed(1) : "N/A";
   const hasMore = all.length > 1;
 
-  // Close on outside click / Escape.
   useEffect(() => {
     if (!open) return;
     function onDown(e: MouseEvent) {
@@ -58,7 +53,7 @@ export function CvssPopover({
         className={cn(
           "inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-xs font-medium tracking-wide transition-colors",
           severityClasses(primary.severity),
-          hasMore && "cursor-pointer hover:brightness-125"
+          hasMore && "cursor-pointer hover:brightness-95 dark:hover:brightness-125"
         )}
       >
         CVSS {scoreLabel} · {primary.severity}
@@ -76,9 +71,9 @@ export function CvssPopover({
       {open && hasMore && (
         <div
           role="dialog"
-          className="absolute left-0 top-full z-40 mt-2 w-72 animate-fade-in rounded-lg border border-zinc-700 bg-zinc-900 p-3 shadow-2xl"
+          className="absolute left-0 top-full z-40 mt-2 w-72 animate-fade-in rounded-lg border border-slate-200 bg-white p-3 shadow-xl dark:border-white/[0.14] dark:bg-[#161a1d] dark:shadow-2xl"
         >
-          <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
             <Layers className="h-3.5 w-3.5" />
             All CVSS Metrics
           </div>
@@ -86,10 +81,10 @@ export function CvssPopover({
             {all.map((m) => (
               <li
                 key={m.version}
-                className="rounded-md border border-zinc-800 bg-zinc-950/60 p-2"
+                className="rounded-md border border-slate-200/80 bg-slate-50 p-2 dark:border-white/[0.07] dark:bg-[#090b0c]/70"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-zinc-400">
+                  <span className="font-mono text-xs text-slate-500 dark:text-zinc-400">
                     v{m.version}
                   </span>
                   <span
@@ -102,7 +97,7 @@ export function CvssPopover({
                   </span>
                 </div>
                 {m.vectorString && (
-                  <code className="mt-1.5 block break-all font-mono text-[11px] leading-relaxed text-zinc-500">
+                  <code className="mt-1.5 block break-all font-mono text-[11px] leading-relaxed text-slate-600 dark:text-zinc-500">
                     {m.vectorString}
                   </code>
                 )}

@@ -27,7 +27,7 @@ export function VulnCard({ vuln }: { vuln: VulnerabilityRecord }) {
   return (
     <article
       className={cn(
-        "relative animate-fade-in overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 shadow-xl sm:p-6",
+        "relative animate-fade-in overflow-hidden rounded-xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-white/[0.08] dark:bg-[#101315] dark:shadow-xl sm:p-6",
         "before:absolute before:inset-y-0 before:left-0 before:w-1",
         severityAccent(vuln.cvssMetrics.primary.severity)
       )}
@@ -36,11 +36,11 @@ export function VulnCard({ vuln }: { vuln: VulnerabilityRecord }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-mono text-xl font-semibold tracking-tight text-zinc-100">
+            <h2 className="font-mono text-xl font-semibold tracking-tight text-slate-900 dark:text-zinc-100">
               {vuln.cveId}
             </h2>
             {vuln.brandedName && (
-              <Badge className="border-zinc-700 bg-zinc-800/60 text-zinc-300">
+              <Badge className="border-slate-200 bg-slate-100 text-slate-700 dark:border-white/[0.1] dark:bg-[#161a1d] dark:text-zinc-300">
                 {vuln.brandedName}
               </Badge>
             )}
@@ -62,7 +62,7 @@ export function VulnCard({ vuln }: { vuln: VulnerabilityRecord }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${vuln.cveId} on NVD`}
-              className="inline-flex items-center justify-center rounded-md border border-zinc-700 bg-zinc-800/60 p-2 text-zinc-300 transition-colors hover:border-indigo-500/40 hover:bg-indigo-500/10 hover:text-indigo-300"
+              className="inline-flex items-center justify-center rounded-md border border-slate-200 bg-slate-50 p-2 text-slate-600 transition-colors hover:border-indigo-500/40 hover:bg-indigo-500/10 hover:text-indigo-700 dark:border-white/[0.1] dark:bg-[#161a1d] dark:text-zinc-300 dark:hover:text-indigo-300"
             >
               <SquareArrowOutUpRight className="h-4 w-4" />
             </a>
@@ -77,20 +77,20 @@ export function VulnCard({ vuln }: { vuln: VulnerabilityRecord }) {
       </div>
 
       {/* Description */}
-      <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+      <p className="mt-4 text-sm leading-relaxed text-slate-700 dark:text-zinc-300">
         {vuln.description}
       </p>
 
       {/* Version-relevance evidence (version search only) */}
       {vuln.relevance?.matchedVersion && (
-        <div className="mt-3 flex items-start gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
-          <Crosshair className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
+        <div className="mt-3 flex items-start gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+          <Crosshair className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
           <span>
             <span className="font-semibold">Affected version match</span>
             {vuln.relevance.via && (
               <>
                 {" · "}
-                <span className="rounded border border-emerald-500/40 px-1 py-0.5 text-[10px] font-medium uppercase tracking-wide text-emerald-200/90">
+                <span className="rounded border border-emerald-300 px-1 py-0.5 text-[10px] font-medium uppercase tracking-wide text-emerald-700 dark:border-emerald-500/40 dark:text-emerald-200/90">
                   {vuln.relevance.via === "cpe"
                     ? "NVD Affected Products"
                     : "description"}
@@ -100,7 +100,7 @@ export function VulnCard({ vuln }: { vuln: VulnerabilityRecord }) {
             {vuln.relevance.evidence && (
               <>
                 {" · "}
-                <span className="font-mono text-emerald-200/90">
+                <span className="font-mono text-emerald-900 dark:text-emerald-200/90">
                   “{vuln.relevance.evidence}”
                 </span>
               </>
@@ -116,7 +116,7 @@ export function VulnCard({ vuln }: { vuln: VulnerabilityRecord }) {
             <Badge
               key={w}
               mono
-              className="border-zinc-700 bg-zinc-800/60 text-zinc-300"
+              className="border-slate-200 bg-slate-100 text-slate-700 dark:border-white/[0.1] dark:bg-[#161a1d] dark:text-zinc-300"
             >
               {w}
             </Badge>
@@ -125,7 +125,7 @@ export function VulnCard({ vuln }: { vuln: VulnerabilityRecord }) {
       )}
 
       {/* Dates */}
-      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-xs text-zinc-500">
+      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-500 dark:text-zinc-500">
         <span className="inline-flex items-center gap-1.5">
           <CalendarClock className="h-3.5 w-3.5" />
           Published {formatDate(vuln.publishedDate)}
@@ -146,7 +146,7 @@ export function VulnCard({ vuln }: { vuln: VulnerabilityRecord }) {
       {/* References */}
       {vuln.references.length > 0 && (
         <div className="mt-5">
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-500">
             References
           </h3>
           <ul className="flex flex-col gap-1.5">
@@ -156,7 +156,7 @@ export function VulnCard({ vuln }: { vuln: VulnerabilityRecord }) {
                   href={r.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex max-w-full items-center gap-1.5 text-sm text-indigo-400 hover:text-indigo-300 hover:underline"
+                  className="inline-flex max-w-full items-center gap-1.5 text-sm text-indigo-600 hover:text-indigo-700 hover:underline dark:text-indigo-400 dark:hover:text-indigo-300"
                 >
                   <ExternalLink className="h-3.5 w-3.5 flex-shrink-0" />
                   <span className="truncate">{r.source}</span>
@@ -168,7 +168,7 @@ export function VulnCard({ vuln }: { vuln: VulnerabilityRecord }) {
       )}
 
       {/* Copy action bar */}
-      <div className="mt-6 flex flex-wrap gap-2 border-t border-zinc-800 pt-4">
+      <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-200 pt-4 dark:border-white/[0.07]">
         <CopyButton
           value={formatQuickCopy(vuln)}
           label="Reference"

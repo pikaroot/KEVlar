@@ -31,6 +31,10 @@ export function SearchBar({
     inputRef.current?.focus();
   }, []);
 
+  useEffect(() => {
+    setValue(initialValue);
+  }, [initialValue]);
+
   // Close the dropdown on an outside click.
   useEffect(() => {
     function onDocClick(e: MouseEvent) {
@@ -61,8 +65,6 @@ export function SearchBar({
     if (s.submit) {
       submit(s.value);
     } else {
-      // Product chosen — keep the dropdown open so the next keystrokes (the
-      // version) refine, and refocus the input at the end.
       setOpen(true);
       requestAnimationFrame(() => {
         const el = inputRef.current;
@@ -108,7 +110,7 @@ export function SearchBar({
         }}
         className="relative"
       >
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-500" />
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 dark:text-zinc-500" />
         <input
           ref={inputRef}
           type="text"
@@ -128,7 +130,7 @@ export function SearchBar({
           aria-controls="search-suggestions"
           aria-activedescendant={active >= 0 ? `suggestion-${active}` : undefined}
           aria-label="Vulnerability search"
-          className="w-full rounded-xl border border-zinc-700 bg-zinc-900/80 py-4 pl-12 pr-28 font-mono text-base text-zinc-100 shadow-lg outline-none transition placeholder:text-zinc-600 focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20"
+          className="w-full rounded-xl border border-slate-300 bg-white py-4 pl-12 pr-28 font-mono text-base text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-white/[0.14] dark:bg-[#101315] dark:text-zinc-100 dark:shadow-lg dark:placeholder:text-zinc-500 dark:focus:border-indigo-500/60"
         />
         <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
           {value && !isLoading && (
@@ -139,7 +141,7 @@ export function SearchBar({
                 setOpen(false);
                 inputRef.current?.focus();
               }}
-              className="rounded-md p-2 text-zinc-500 transition hover:text-zinc-300"
+              className="rounded-md p-2 text-slate-400 transition hover:text-slate-700 dark:text-zinc-500 dark:hover:text-zinc-300"
               aria-label="Clear"
             >
               <X className="h-4 w-4" />
@@ -150,7 +152,7 @@ export function SearchBar({
             disabled={isLoading || !value.trim()}
             className={cn(
               "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition",
-              "bg-indigo-500 text-zinc-950 hover:bg-indigo-400",
+              "bg-indigo-500 text-white hover:bg-indigo-600 dark:text-zinc-950 dark:hover:bg-indigo-400",
               "disabled:cursor-not-allowed disabled:opacity-50"
             )}
           >
@@ -168,7 +170,7 @@ export function SearchBar({
           <ul
             id="search-suggestions"
             role="listbox"
-            className="absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/95 shadow-2xl backdrop-blur"
+            className="absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-slate-200 bg-white/95 shadow-2xl backdrop-blur dark:border-white/[0.12] dark:bg-[#161a1d]/95"
           >
             {suggestions.map((s, i) => {
               const Icon = KIND_ICON[s.kind];
@@ -180,27 +182,29 @@ export function SearchBar({
                   aria-selected={i === active}
                   onMouseEnter={() => setActive(i)}
                   onMouseDown={(e) => {
-                    e.preventDefault(); // keep input focus
+                    e.preventDefault();
                     choose(s);
                   }}
                   className={cn(
-                    "flex cursor-pointer items-center gap-3 px-4 py-2.5 text-sm",
-                    i === active ? "bg-indigo-500/15 text-zinc-100" : "text-zinc-300"
+                    "flex cursor-pointer items-center gap-3 px-4 py-2.5 text-sm transition-colors",
+                    i === active
+                      ? "bg-indigo-500/12 text-slate-900 dark:bg-indigo-500/15 dark:text-zinc-100"
+                      : "text-slate-700 dark:text-zinc-300"
                   )}
                 >
                   <Icon
                     className={cn(
                       "h-4 w-4 flex-shrink-0",
                       s.kind === "alias"
-                        ? "text-rose-400"
+                        ? "text-rose-600 dark:text-rose-400"
                         : s.kind === "cve"
-                        ? "text-indigo-400"
-                        : "text-emerald-400"
+                        ? "text-indigo-600 dark:text-indigo-400"
+                        : "text-emerald-600 dark:text-emerald-400"
                     )}
                   />
                   <span className="truncate font-mono">{s.label}</span>
                   {s.detail && (
-                    <span className="ml-auto flex-shrink-0 font-mono text-xs text-zinc-600">
+                    <span className="ml-auto flex-shrink-0 font-mono text-xs text-slate-400 dark:text-zinc-500">
                       {s.detail}
                     </span>
                   )}
@@ -213,7 +217,7 @@ export function SearchBar({
 
       {/* Suggestion chips */}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-        <span className="text-xs text-zinc-600">Try:</span>
+        <span className="text-xs text-slate-400 dark:text-zinc-500">Try:</span>
         {SUGGESTION_CHIPS.map((chip) => (
           <button
             key={chip.query}
@@ -223,7 +227,7 @@ export function SearchBar({
               submit(chip.query);
             }}
             disabled={isLoading}
-            className="rounded border border-zinc-800 bg-zinc-900/60 px-3 py-1 font-mono text-xs text-zinc-400 transition hover:border-indigo-500/40 hover:bg-indigo-500/10 hover:text-indigo-300 disabled:opacity-50"
+            className="rounded-md border border-slate-200 bg-white/90 px-3 py-1 font-mono text-xs text-slate-600 shadow-sm transition hover:border-indigo-500/40 hover:bg-indigo-500/10 hover:text-indigo-700 disabled:opacity-50 dark:border-white/[0.08] dark:bg-[#101315] dark:text-zinc-400 dark:hover:text-indigo-300"
           >
             {chip.label}
           </button>

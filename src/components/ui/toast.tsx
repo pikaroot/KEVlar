@@ -64,14 +64,14 @@ function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: () => void
       className={cn(
         "pointer-events-auto flex items-start gap-3 rounded-lg border px-4 py-3 shadow-lg backdrop-blur animate-toast-in",
         isError
-          ? "border-rose-500/40 bg-rose-950/80 text-rose-100"
-          : "border-emerald-500/40 bg-emerald-950/80 text-emerald-100"
+          ? "border-rose-200 bg-rose-50/95 text-rose-900 dark:border-rose-500/40 dark:bg-rose-950/85 dark:text-rose-100"
+          : "border-emerald-200 bg-emerald-50/95 text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-950/85 dark:text-emerald-100"
       )}
     >
       {isError ? (
-        <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0 text-rose-400" />
+        <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0 text-rose-600 dark:text-rose-400" />
       ) : (
-        <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-400" />
+        <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
       )}
       <p className="flex-1 text-sm leading-snug">{item.message}</p>
       <button

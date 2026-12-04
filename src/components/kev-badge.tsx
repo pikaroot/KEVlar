@@ -18,8 +18,8 @@ export function KevPanel({ kev }: { kev: KevMetadata }) {
   if (!kev.isKev) return null;
   const ransomKnown = kev.knownRansomwareCampaignUse === "Known";
   return (
-    <div className="rounded-lg border border-rose-500/30 bg-rose-950/30 p-4">
-      <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-rose-300">
+    <div className="rounded-lg border border-rose-200 bg-rose-50/80 p-4 dark:border-rose-500/30 dark:bg-rose-950/30">
+      <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-rose-700 dark:text-rose-300">
         <ShieldAlert className="h-4 w-4" />
         CISA Known Exploited Vulnerability
       </div>
@@ -27,13 +27,15 @@ export function KevPanel({ kev }: { kev: KevMetadata }) {
         <Field label="Date Added" value={formatDate(kev.dateAdded)} />
         <Field label="Remediation Due" value={formatDate(kev.dueDate)} />
         <div className="col-span-2 sm:col-span-2">
-          <dt className="text-xs uppercase tracking-wider text-zinc-500">
+          <dt className="text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-500">
             Ransomware Use
           </dt>
           <dd
             className={
               "mt-0.5 inline-flex items-center gap-1.5 font-medium " +
-              (ransomKnown ? "text-rose-300" : "text-zinc-300")
+              (ransomKnown
+                ? "text-rose-700 dark:text-rose-300"
+                : "text-slate-700 dark:text-zinc-300")
             }
           >
             {ransomKnown && <Biohazard className="h-4 w-4" />}
@@ -42,11 +44,11 @@ export function KevPanel({ kev }: { kev: KevMetadata }) {
         </div>
       </dl>
       {kev.requiredAction && (
-        <div className="mt-3 border-t border-rose-500/20 pt-3">
-          <dt className="text-xs uppercase tracking-wider text-zinc-500">
+        <div className="mt-3 border-t border-rose-200 pt-3 dark:border-rose-500/20">
+          <dt className="text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-500">
             Required Action
           </dt>
-          <dd className="mt-1 text-sm leading-relaxed text-zinc-200">
+          <dd className="mt-1 text-sm leading-relaxed text-slate-800 dark:text-zinc-200">
             {kev.requiredAction}
           </dd>
         </div>
@@ -58,8 +60,12 @@ export function KevPanel({ kev }: { kev: KevMetadata }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs uppercase tracking-wider text-zinc-500">{label}</dt>
-      <dd className="mt-0.5 font-mono font-medium text-zinc-200">{value}</dd>
+      <dt className="text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-500">
+        {label}
+      </dt>
+      <dd className="mt-0.5 font-mono font-medium text-slate-800 dark:text-zinc-200">
+        {value}
+      </dd>
     </div>
   );
 }

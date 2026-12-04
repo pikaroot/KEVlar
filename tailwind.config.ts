@@ -9,24 +9,21 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // "Quiet terminal" theme, shared with pikaroot.github.io: the zinc scale
-      // becomes graphite and indigo becomes the accent (phosphor green, rotating daily), so
-      // every existing utility class picks the new palette up unchanged.
+      // Executive obsidian-slate neutrals + variable-driven accent (indigo-*).
       colors: {
         zinc: {
-          50: "#f5f4f1",
-          100: "#e7e5e0",
-          200: "#d6d4cf",
-          300: "#bfc2be",
-          400: "#949995",
-          500: "#6c716e",
-          600: "#4d524f",
-          700: "#363b39",
-          800: "#262a28",
-          900: "#191c1b",
-          950: "#0c0d0d",
+          50: "#f4f5f7",
+          100: "#edf0f2",
+          200: "#dce1e6",
+          300: "#c4cbd2",
+          400: "#9ba3ab",
+          500: "#646d76",
+          600: "#48515b",
+          700: "#2a3138",
+          800: "#1c2126",
+          900: "#101315",
+          950: "#090b0c",
         },
-        // Driven by CSS variables so the accent can rotate daily (globals.css).
         indigo: Object.fromEntries(
           [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((k) => [
             k,
@@ -35,10 +32,10 @@ const config: Config = {
         ),
       },
       borderRadius: {
-        DEFAULT: "3px",
-        md: "4px",
-        lg: "5px",
-        xl: "6px",
+        DEFAULT: "6px",
+        md: "8px",
+        lg: "10px",
+        xl: "12px",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

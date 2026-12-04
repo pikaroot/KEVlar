@@ -33,7 +33,6 @@ export function CopyButton({
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(value);
       } else {
-        // Fallback for non-secure contexts (e.g. plain http://localhost mirror).
         const ta = document.createElement("textarea");
         ta.value = value;
         ta.style.position = "fixed";
@@ -60,9 +59,10 @@ export function CopyButton({
         "inline-flex items-center gap-2 rounded-md border text-sm font-medium transition-colors",
         label ? "px-3 py-1.5" : "p-2",
         variant === "solid"
-          ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-200 hover:bg-indigo-500/25"
-          : "border-zinc-700 bg-zinc-800/60 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-800 hover:text-zinc-100",
-        copied && "border-emerald-500/50 text-emerald-300"
+          ? "border-indigo-500/35 bg-indigo-500/12 text-indigo-700 hover:bg-indigo-500/20 dark:border-indigo-500/40 dark:bg-indigo-500/15 dark:text-indigo-200 dark:hover:bg-indigo-500/25"
+          : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 dark:border-white/[0.1] dark:bg-[#161a1d] dark:text-zinc-300 dark:hover:border-white/[0.18] dark:hover:bg-[#1d2226] dark:hover:text-zinc-100",
+        copied &&
+          "border-emerald-500/50 text-emerald-700 dark:text-emerald-300"
       )}
     >
       <span className="relative inline-flex h-4 w-4 items-center justify-center">

@@ -21,18 +21,22 @@ export const metadata: Metadata = {
     "Look up CVEs by identifier, branded name (Log4Shell, Heartbleed) or product version. Live CISA KEV exploitation status, end-of-life checks, and one-click report copy formats.",
 };
 
-// Daily accent colour, shared with pikaroot.github.io: green -> orange -> blue ->
-// violet, switching at the visitor's local midnight. Runs in <head> before first
-// paint; also points the tab icon at the matching >_ logo. ?accent=<colour>
-// previews one for the tab, ?accent=auto resets.
-const ACCENT_SCRIPT = `(function(){var A=['green','orange','blue','violet'],a;
-try{var q=new URLSearchParams(location.search).get('accent');
+// Runs in <head> before first paint to prevent FOUT:
+// 1. Daily accent colour (green -> orange -> blue -> violet), previewable via ?accent=<color>|auto
+// 2. Light / Dark theme (persisted in localStorage['kevlar.theme']), previewable via ?theme=light|dark
+const THEME_INIT_SCRIPT = `(function(){var A=['green','orange','blue','violet'],a,t,r=document.documentElement;
+try{var p=new URLSearchParams(location.search),q=p.get('accent'),qt=p.get('theme');
 if(q==='auto')sessionStorage.removeItem('pk-accent');else if(A.indexOf(q)>=0)sessionStorage.setItem('pk-accent',q);
-a=sessionStorage.getItem('pk-accent')}catch(e){}
+a=sessionStorage.getItem('pk-accent');
+if(qt==='light'||qt==='dark')localStorage.setItem('kevlar.theme',qt);
+t=localStorage.getItem('kevlar.theme')}catch(e){}
 if(A.indexOf(a)<0){var d=new Date();a=A[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%A.length]}
-if(a!=='green')document.documentElement.setAttribute('data-accent',a);
+if(a==='green')r.removeAttribute('data-accent');else r.setAttribute('data-accent',a);
 var L=document.querySelectorAll('link[data-pk-icon]');
-for(var i=0;i<L.length;i++)L[i].href=L[i].getAttribute('href').replace('green',a)})()`;
+for(var i=0;i<L.length;i++)L[i].href=L[i].getAttribute('href').replace(/(favicon|icon)-(?:green|orange|blue|violet)\\./,'$1-'+a+'.');
+if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+r.classList.toggle('dark',t==='dark');
+r.setAttribute('data-theme',t)})()`;
 
 export default function RootLayout({
   children,
@@ -42,13 +46,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark`}
-      suppressHydrationWarning // data-accent is added by ACCENT_SCRIPT before hydration
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
     >
       <head>
         <link rel="icon" href="/favicon-green.ico" sizes="48x48" data-pk-icon="" />
         <link rel="icon" type="image/svg+xml" href="/icon-green.svg" data-pk-icon="" />
-        <script dangerouslySetInnerHTML={{ __html: ACCENT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen font-sans antialiased">
         <Providers>{children}</Providers>
