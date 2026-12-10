@@ -109,10 +109,10 @@ export async function GET(req: NextRequest) {
     if (versionQuery) {
       const { product, version } = versionQuery;
 
-      // Candidate pull: the newest CVEs for "<product> <major.minor>" (in-range
-      // CVEs for a live release are recent, and NVD orders keyword results
-      // oldest-first). Broaden to the bare product term only if the focused
-      // slice yields no confirmed match.
+      // Candidate pull: the newest CVEs for "<product> <major.minor>" AND for
+      // the bare product (NVD orders keyword results oldest-first). Both are
+      // always needed: an advisory fixed in a later branch ("prior to 3.5.0"
+      // for a 3.4.x query) never mentions the queried branch.
       const branch = majorMinor(version);
       // Release-lifecycle lookup runs in parallel with the CVE search; it is
       // best-effort and never blocks or fails the response.
@@ -129,22 +129,15 @@ export async function GET(req: NextRequest) {
           (r) => r.relevance?.matchedVersion
         );
       } else {
-        candidates = await fetchByKeyword(`${product} ${branch}`, 60, {
-          recent: true,
-        });
+        const [focused, broad] = await Promise.all([
+          fetchByKeyword(`${product} ${branch}`, 60, { recent: true }),
+          fetchByKeyword(product, 100, { recent: true }),
+        ]);
+        const seen = new Set(focused.map((c) => c.cveId));
+        candidates = focused.concat(broad.filter((b) => !seen.has(b.cveId)));
         matched = rankByVersionRelevance(candidates, version, product).filter(
           (r) => r.relevance?.matchedVersion
         );
-        if (matched.length === 0) {
-          const broad = await fetchByKeyword(product, 60, { recent: true });
-          const seen = new Set(candidates.map((c) => c.cveId));
-          candidates = candidates.concat(
-            broad.filter((b) => !seen.has(b.cveId))
-          );
-          matched = rankByVersionRelevance(candidates, version, product).filter(
-            (r) => r.relevance?.matchedVersion
-          );
-        }
       }
 
       const eol = (await eolPromise) ?? undefined;

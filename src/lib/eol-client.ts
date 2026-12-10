@@ -229,6 +229,55 @@ function titleCase(slug: string): string {
     .join(" ");
 }
 
+// JavaScript libraries that endoflife.date may not track, mapped to their npm
+// package. An explicit list: a free-text term must never be matched to whatever
+// unrelated package happens to share its name.
+const NPM_PACKAGES: Record<string, string> = {
+  dompurify: "dompurify",
+  lodash: "lodash",
+  axios: "axios",
+  moment: "moment",
+  "moment.js": "moment",
+  momentjs: "moment",
+  handlebars: "handlebars",
+  underscore: "underscore",
+};
+
+/**
+ * Release posture from the npm registry. npm publishes no end-of-life dates, so
+ * this only ever reports "behind the newest release" or "unknown".
+ */
+async function fetchNpmStatus(
+  product: string,
+  version: string
+): Promise<EolStatus | null> {
+  const name = NPM_PACKAGES[product.toLowerCase().trim()];
+  if (!name) return null;
+
+  const meta = await fetchJson<{ version?: string }>(
+    `https://registry.npmjs.org/${name}/latest`
+  );
+  const latest = meta?.version;
+  if (!latest) return null;
+
+  const behind = compareVersions(version, latest) < 0;
+  return {
+    product: name,
+    slug: name,
+    queriedVersion: version,
+    level: behind ? "outdated" : "unknown",
+    isEol: false,
+    outdatedPatch: behind,
+    latestOverall: latest,
+    recommendation: `${
+      behind
+        ? `${name} ${version} is behind the newest release. Update to ${latest}.`
+        : `${name} ${version} is not behind the newest release.`
+    } No end-of-life schedule was found for this library, so end-of-life status cannot be confirmed.`,
+    sourceUrl: `https://www.npmjs.com/package/${name}`,
+  };
+}
+
 /**
  * Resolve the end-of-life posture for a `<product> <version>` query.
  * Returns null when the product can't be resolved or data is unavailable.
@@ -238,10 +287,10 @@ export async function fetchEolStatus(
   version: string
 ): Promise<EolStatus | null> {
   const slug = await resolveSlug(product);
-  if (!slug) return null;
-
-  const cycles = await getCycles(slug);
-  if (!cycles || cycles.length === 0) return null;
+  const cycles = slug ? await getCycles(slug) : null;
+  if (!slug || !cycles || cycles.length === 0) {
+    return fetchNpmStatus(product, version);
+  }
 
   const sourceUrl = `https://endoflife.date/${slug}`;
   const displayName = titleCase(slug);

@@ -159,6 +159,11 @@ finding. The product term is mapped to an endoflife.date slug via a small alias
 table plus catalog matching, and the whole check is best-effort: any miss or
 network error is silently skipped and never blocks the CVE lookup.
 
+For a short list of JavaScript libraries that endoflife.date may not track
+(DOMPurify, lodash, axios, Moment.js, Handlebars, Underscore), the banner falls
+back to the npm registry. It can report a newer release, but never end-of-life,
+because npm publishes no such dates.
+
 Each result is correlated against the CISA KEV catalog. If the KEV feed is
 unreachable, the app degrades gracefully and surfaces a warning rather than
 failing. When an alias covers several CVEs and some are missing from NVD, a

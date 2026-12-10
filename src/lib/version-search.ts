@@ -470,6 +470,9 @@ function enumerationOwnerConflict(
     }
     if (pre === before) break;
   }
+  // The list opens its own sentence ("…and SVG. Prior to 3.5.0, …"): the last
+  // word of the previous sentence does not own it.
+  if (/[.!?]$/.test(pre)) return false;
   const tail = pre.slice(-48);
   if (!/[A-Za-z]/.test(tail)) return false; // hit a boundary — no clear owner
   if (matcher.test(tail)) return false; // our product owns the enumeration
@@ -566,6 +569,24 @@ function matchAffectedProducts(
 }
 
 /**
+ * Whether the record's own product list names only hyphenated spin-offs of the
+ * queried product ("nginx-ui" for "nginx"). Their version numbers are their own,
+ * even when the description also mentions the product itself.
+ */
+function isSpinOffOnly(
+  affected: AffectedProduct[] | undefined,
+  matcher: RegExp,
+  product: string
+): boolean {
+  const prefix = `${product.toLowerCase().trim().replace(/\s+/g, "-")}-`;
+  const names = (affected ?? []).map((ap) => (ap.product ?? "").toLowerCase());
+  return (
+    names.some((n) => n.startsWith(prefix)) &&
+    !(affected ?? []).some((ap) => affectedProductMatches(ap, matcher))
+  );
+}
+
+/**
  * Rank candidate records for a version query. A record is a confirmed match
  * when NVD's structured "Affected Products" data places the version in an
  * affected range for the queried product, OR the description places the version
@@ -624,7 +645,8 @@ export function rankByVersionRelevance(
         ? productGoverns &&
           productIsSubject(desc, productRe) &&
           !ownerConflict &&
-          !enumOwnerConflict
+          !enumOwnerConflict &&
+          !isSpinOffOnly(record.affected, productRe, product!)
         : true);
 
     const isMatch = cpeEvidence != null || descMatch;

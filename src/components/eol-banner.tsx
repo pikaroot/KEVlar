@@ -85,7 +85,8 @@ export function EolBanner({ eol }: { eol: EolStatus }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 underline decoration-dotted underline-offset-2 hover:opacity-100"
             >
-              lifecycle <ExternalLink className="h-3 w-3" />
+              {eol.sourceUrl.includes("npmjs.com") ? "npm" : "lifecycle"}{" "}
+              <ExternalLink className="h-3 w-3" />
             </a>
           </div>
         </div>
