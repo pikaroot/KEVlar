@@ -20,8 +20,9 @@ async function lookup(query: string, year: string): Promise<LookupResponse> {
   const params = new URLSearchParams({ q: query });
   if (year) params.set("year", year);
   const res = await fetch(`/api/lookup?${params.toString()}`);
-  const data = await res.json();
-  if (!res.ok) {
+  // A proxy or gateway in front of the app may answer with an HTML error page.
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data) {
     throw new Error(data?.error || `Lookup failed (${res.status}).`);
   }
   return data as LookupResponse;

@@ -205,6 +205,8 @@ export async function GET(req: NextRequest) {
     const hint = /429|403/.test(message)
       ? " The NVD API may be rate-limiting this request; set NVD_API_KEY to raise limits."
       : "";
-    return bad(502, `Upstream lookup failed: ${message}.${hint}`);
+    // 503, not 502: Cloudflare replaces an origin's 502/504 body with its own
+    // HTML error page, and the browser then cannot read the message.
+    return bad(503, `NVD did not answer: ${message.replace(/\.$/, "")}. Try again in a minute.${hint}`);
   }
 }
